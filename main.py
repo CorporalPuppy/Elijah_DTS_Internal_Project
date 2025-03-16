@@ -1,16 +1,31 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+# Libraries
+import random
+import time
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+# Variables
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+# Functions
+def get_valid_int_input(max_input_num):
+    """
+    This function will deal with all try and excepts errors and int input in general.
+    :param max_input_num: This will be the maximum inclusive int the user can pick.
+    :return: The function will return the valid number inputted by the user.
+    """
+    found_valid_answer = False
+    while not found_valid_answer:
+        try:
+            input_num = int(input("Answer: "))
+
+            # The following code will check whether the inputted number is within valid ranges set in the parameters.
+            if input_num > max_input_num or input_num <= 0:
+                print(f"Please enter a number from 1 to {max_input_num}.")
+            elif 0 < input_num <= max_input_num:
+                found_valid_answer = True
+                return input_num
+            else:
+                print(f"Please enter a valid number from 1 to {max_input_num}.")
+
+        except ValueError:
+            print("Please enter a number e.g. 1, 2, 3, ... etc.")
+# Main
