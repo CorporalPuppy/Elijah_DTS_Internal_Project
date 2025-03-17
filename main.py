@@ -2,84 +2,95 @@
 import random
 import time
 
-
 # VARIABLES
 
 # This will contain the player status window which will hold all the player in depth stats.
-player_status_info = {"Name" : "",
-                      "Health" : 100,
-                      "Active Skills" : {},
-                      "Passive Skills" : {},
-                      "Alias" : ""  # This can also mean as nicknames or epitaph
+player_status_info = {"Name": "",
+                      "Health": 100,
+                      "Active Skills": {},
+                      "Passive Skills": {},
+                      "Alias": ""  # This can also mean as nicknames or epitaph
                       }
 
-# The will contain all the possible beginner classes that the player can choose from at the start.
-index_of_classes = [{"Name" : "Mage",
-                     "Health" : 70,
-                     "Active Skills" : {},
-                     "Passive Skills" : {},
-                     "Descriptions" : ""
+# This will contain all the possible beginner classes that the player can choose from at the start.
+index_of_classes = [{"Name": "Mage",
+                     "Health": 70,
+                     "Active Skills": {"Fireball": {"Damage": 40,
+                                                    "Health": 0
+                                                    },
+                                       "Magic Missile": {"Damage": 10,
+                                                         "Health": 0
+                                                         }
+                                       },
+                     "Passive Skills": {"Mana Vacumm": {"Damage": 0,
+                                                        "Health": +10}
+                                        },
+                     "Descriptions": ""
                      },
-                    {"Name" : "Warrior",
-                     "Health" : 100,
-                     "Active Skills" : {},
-                     "Passive Skills" : {},
-                     "Descriptions" : ""
+                    {"Name": "Warrior",
+                     "Health": 100,
+                     "Active Skills": {},
+                     "Passive Skills": {},
+                     "Descriptions": ""
                      },
-                    {"Name" : "Paladin",
-                     "Health" : 110,
-                     "Active Skills" : {},
-                     "Passive Skills" : {},
-                     "Descriptions" : ""
+                    {"Name": "Paladin",
+                     "Health": 110,
+                     "Active Skills": {},
+                     "Passive Skills": {},
+                     "Descriptions": ""
                      },
-                    {"Name" : "Blood Mage",
-                     "Health" : 30,
-                     "Active Skills" : {},
-                     "Passive Skills" : {},
-                     "Descriptions" : ""
+                    {"Name": "Blood Mage",
+                     "Health": 30,
+                     "Active Skills": {},
+                     "Passive Skills": {},
+                     "Descriptions": ""
                      }
                     ]
 
 # This will contain the index/list and information of monsters inside the game.
-index_of_monsters = [{"Name" : "Goblin",
-                      "Health" : 50,
-                      "Attacks" : {},
-                      "Description" : "Short creatures with green fur, horns, pointy ears and cat-like eyes who assume human form to trick humans"
+index_of_monsters = [{"Name": "Goblin",
+                      "Health": 50,
+                      "Attacks": {},
+                      "Description": "Short creatures with green fur, horns, pointy ears and cat-like eyes who assume "
+                                     "human form to trick humans"
                       },
-                     {"Name" : "Trolls",
-                      "Health" : 100,
-                      "Attacks" : {},
-                      "Description" : "Beings described as trolls dwell in isolated areas of rocks, mountains, or caves, live together in small family units, and are rarely helpful to human beings."
+                     {"Name": "Trolls",
+                      "Health": 100,
+                      "Attacks": {},
+                      "Description": "Beings described as trolls dwell in isolated areas of rocks, mountains, "
+                                     "or caves, live together in small family units, and are rarely helpful to human "
+                                     "beings."
                       },
-                     {"Name" : "",
-                      "Health" : int,
-                      "Attacks" : {},
-                      "Description" : ""
+                     {"Name": "",
+                      "Health": int,
+                      "Attacks": {},
+                      "Description": ""
                       },
-                     {"Name" : "",
-                      "Health" : int,
-                      "Attacks" : {},
-                      "Description" : ""
+                     {"Name": "",
+                      "Health": int,
+                      "Attacks": {},
+                      "Description": ""
                       }
                      ]
 
 # This will contain an index/list and information of the current obtainable items in the game.
-index_of_items = [{"Name" : "Banana",
-                   "Health" : +10
+index_of_items = [{"Name": "Banana",
+                   "Health": +10
                    },
-                  {"Name" : "Coconut",
-                   "Health" : +10
+                  {"Name": "Coconut",
+                   "Health": +10
                    },
-                  {"Name" : "Mana Crystal",
-                   "Health" : +20
+                  {"Name": "Mana Crystal",
+                   "Health": +20
                    },
-                  {"Name" : "Cursed Item",
-                   "Health" : -10
+                  {"Name": "Cursed Item",
+                   "Health": -10
                    }
                   ]
 
 # This will contain the items inside the player's inventory.
 player_inventory = []
+
 
 # FUNCTIONS
 def get_valid_int_input(max_input_num):
@@ -124,14 +135,44 @@ def get_random_event():
     return random.choice(possible_events)
 
 
+def display_player_status_info():
+    """
+    This function is designed to display the player reuse the same code to display the user status window into one.
+    Parameters are not included and required in this function.
+    :return: Returns a null/void value and will pass after running
+    """
+    player_name = player_status_info['Name']
+    player_health = player_status_info['Health']
+    player_active_skills = player_status_info['Active Skills']
+    player_passive_skills = player_status_info['Passive Skills']
+    for element, stat in player_status_info.items():
+        print(f"{element} {stat}")
+
+
 # MAIN
 user_name = input("What would you like to be called? ")
-player_status_info['Name'] = user_name
+player_status_info['Name'] = user_name  # Update the status window to the user's inputted name
 
 print(f"Welcome {player_status_info['Name']} to the World After The Fall.")
+print("You will now begin your journey across the dream realm and across the world.")
+print("You will encounter .... blah blah blah")
+
+print("*" * 50)
+
+print("Select your Starting Class")
+for num, game_class in enumerate(index_of_classes):
+    print(f"{num + 1} {game_class['Name']}")
+selected_class = get_valid_int_input(len(index_of_classes))
+player_status_info['Health'] = index_of_classes[selected_class - 1]['Health']
+player_status_info['Active Skills'] = index_of_classes[selected_class - 1]['Active Skills']
+player_status_info['Passive Skills'] = index_of_classes[selected_class - 1]['Passive Skills']
+
+display_player_status_info()
+
 
 game_over = False
 while not game_over:
+
     if get_random_event() == "Combat":
         pass
     elif get_random_event() == "Quests":
