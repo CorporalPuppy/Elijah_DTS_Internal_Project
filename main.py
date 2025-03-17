@@ -71,8 +71,27 @@ def get_valid_int_input(max_input_num):
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
 
 
+def get_random_event():
+    """
+    This function is designed to randomly select/chose an event that will occur in the game world.
+    Parameters are not needed in this function.
+    :return: Returns a string containing the randomly encountered event
+    """
+
+    # This is an Array of possible events that can occur in the game world.
+    possible_events = ["Combat",
+                       "Quests",
+                       "World Events",  # Events that affect the entire game world such as an earthquake.
+                       "Character Development",  # Events that can level up the player or develop the player skill.
+                       "Item Acquisition",  # Events that results in the acquisition of items.
+                       "Social Interactions"]  # Interactions between local game world residents.
+
+    print(random.choice(possible_events))
+
+
 # MAIN
 print("Welcome to the magical world of ")
 game_over = False
 while not game_over:
-    pass
+    get_random_event()
+    game_over = True
