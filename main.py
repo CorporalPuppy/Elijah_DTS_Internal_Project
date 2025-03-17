@@ -72,3 +72,7 @@ def get_valid_int_input(max_input_num):
 
 
 # MAIN
+print("Welcome to the magical world of ")
+game_over = False
+while not game_over:
+    pass
