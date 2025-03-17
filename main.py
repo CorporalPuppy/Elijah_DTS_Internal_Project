@@ -1,11 +1,52 @@
-# Libraries
+# LIBRARIES
 import random
 import time
 
 
-# Variables
+# VARIABLES
 
-# Functions
+# This will contain the index/list and information of monsters inside the game.
+index_of_monsters = [{"Name" : "Goblin",
+                      "Health" : 50,
+                      "Attacks" : {},
+                      "Description" : "Short creatures with green fur, horns, pointy ears and cat-like eyes who assume human form to trick humans"
+                      },
+                     {"Name" : "Trolls",
+                      "Health" : 100,
+                      "Attacks" : {},
+                      "Description" : "Beings described as trolls dwell in isolated areas of rocks, mountains, or caves, live together in small family units, and are rarely helpful to human beings."
+                      },
+                     {"Name" : "",
+                      "Health" : int,
+                      "Attacks" : {},
+                      "Description" : ""
+                      },
+                     {"Name" : "",
+                      "Health" : int,
+                      "Attacks" : {},
+                      "Description" : ""
+                      }
+                     ]
+
+# This will contain an index/list and information of the current obtainable items in the game.
+index_of_items = [{"Name" : "Banana",
+                   "Health" : +10
+                   },
+                  {"Name" : "Coconut",
+                   "Health" : +10
+                   },
+                  {"Name" : "Mana Crystal",
+                   "Health" : +20
+                   },
+                  {"Name" : "Cursed Item",
+                   "Health" : -10
+                   }
+                  ]
+
+# This will contain the items inside the player's inventory.
+player_inventory = []
+
+# FUNCTIONS
 def get_valid_int_input(max_input_num):
     """
     This function will deal with all try and excepts errors and int input in general.
@@ -28,4 +69,6 @@ def get_valid_int_input(max_input_num):
 
         except ValueError:
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
-# Main
+
+
+# MAIN
