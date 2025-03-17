@@ -5,6 +5,41 @@ import time
 
 # VARIABLES
 
+# This will contain the player status window which will hold all the player in depth stats.
+player_status_info = {"Name" : "",
+                      "Health" : 100,
+                      "Active Skills" : {},
+                      "Passive Skills" : {},
+                      "Alias" : ""  # This can also mean as nicknames or epitaph
+                      }
+
+# The will contain all the possible beginner classes that the player can choose from at the start.
+index_of_classes = [{"Name" : "Mage",
+                     "Health" : 70,
+                     "Active Skills" : {},
+                     "Passive Skills" : {},
+                     "Descriptions" : ""
+                     },
+                    {"Name" : "Warrior",
+                     "Health" : 100,
+                     "Active Skills" : {},
+                     "Passive Skills" : {},
+                     "Descriptions" : ""
+                     },
+                    {"Name" : "Paladin",
+                     "Health" : 110,
+                     "Active Skills" : {},
+                     "Passive Skills" : {},
+                     "Descriptions" : ""
+                     },
+                    {"Name" : "Blood Mage",
+                     "Health" : 30,
+                     "Active Skills" : {},
+                     "Passive Skills" : {},
+                     "Descriptions" : ""
+                     }
+                    ]
+
 # This will contain the index/list and information of monsters inside the game.
 index_of_monsters = [{"Name" : "Goblin",
                       "Health" : 50,
@@ -86,12 +121,29 @@ def get_random_event():
                        "Item Acquisition",  # Events that results in the acquisition of items.
                        "Social Interactions"]  # Interactions between local game world residents.
 
-    print(random.choice(possible_events))
+    return random.choice(possible_events)
 
 
 # MAIN
-print("Welcome to the magical world of ")
+user_name = input("What would you like to be called? ")
+player_status_info['Name'] = user_name
+
+print(f"Welcome {player_status_info['Name']} to the World After The Fall.")
+
 game_over = False
 while not game_over:
-    get_random_event()
+    if get_random_event() == "Combat":
+        pass
+    elif get_random_event() == "Quests":
+        pass
+    elif get_random_event() == "World Events":
+        pass
+    elif get_random_event() == "Character Development":
+        pass
+    elif get_random_event() == "Item Acquisition":
+        pass
+    elif get_random_event() == "Social Interactions":
+        pass
+    else:
+        print("ERROR 404")
     game_over = True
