@@ -1,98 +1,32 @@
+"""
+THINGS TO KNOW: (NOTES:)
+random.randrange(3,9) -> #returns a number between 3 (included) and 9 (not included)
+
+THINGS YOU MIGHT ADD:
+add a decrease land value
+"""
+
 # LIBRARIES
 import random
-import time
 
 # VARIABLES
+net_worth = 0
+bank_balance = 1000
+current_day = 0
 
-# This will contain the player status window which will hold all the player in depth stats.
-player_status_info = {"Name": "",
-                      "Health": 100,
-                      "Active Skills": {},
-                      "Passive Skills": {},
-                      "Alias": ""  # This can also mean as nicknames or epitaph
-                      }
+owned_lands = [{}, {}]
 
-# This will contain all the possible beginner classes that the player can choose from at the start.
-index_of_classes = [{"Name": "Mage",
-                     "Health": 70,
-                     "Active Skills": {"Fireball": {"Damage": 40,
-                                                    "Health": 0
-                                                    },
-                                       "Magic Missile": {"Damage": 10,
-                                                         "Health": 0
-                                                         }
-                                       },
-                     "Passive Skills": {"Mana Vacumm": {"Damage": 0,
-                                                        "Health": +10}
-                                        },
-                     "Descriptions": ""
-                     },
-                    {"Name": "Warrior",
-                     "Health": 100,
-                     "Active Skills": {},
-                     "Passive Skills": {},
-                     "Descriptions": ""
-                     },
-                    {"Name": "Paladin",
-                     "Health": 110,
-                     "Active Skills": {},
-                     "Passive Skills": {},
-                     "Descriptions": ""
-                     },
-                    {"Name": "Blood Mage",
-                     "Health": 30,
-                     "Active Skills": {},
-                     "Passive Skills": {},
-                     "Descriptions": ""
-                     }
-                    ]
-
-# This will contain the index/list and information of monsters inside the game.
-index_of_monsters = [{"Name": "Goblin",
-                      "Health": 50,
-                      "Attacks": {},
-                      "Description": "Short creatures with green fur, horns, pointy ears and cat-like eyes who assume "
-                                     "human form to trick humans"
-                      },
-                     {"Name": "Trolls",
-                      "Health": 100,
-                      "Attacks": {},
-                      "Description": "Beings described as trolls dwell in isolated areas of rocks, mountains, "
-                                     "or caves, live together in small family units, and are rarely helpful to human "
-                                     "beings."
-                      },
-                     {"Name": "",
-                      "Health": int,
-                      "Attacks": {},
-                      "Description": ""
-                      },
-                     {"Name": "",
-                      "Health": int,
-                      "Attacks": {},
-                      "Description": ""
-                      }
-                     ]
-
-# This will contain an index/list and information of the current obtainable items in the game.
-index_of_items = [{"Name": "Banana",
-                   "Health": +10
-                   },
-                  {"Name": "Coconut",
-                   "Health": +10
-                   },
-                  {"Name": "Mana Crystal",
-                   "Health": +20
-                   },
-                  {"Name": "Cursed Item",
-                   "Health": -10
-                   }
-                  ]
-
-# This will contain the items inside the player's inventory.
-player_inventory = []
+available_lands = [{"Name": "100 Valley Road",
+                    "Value": 1000,
+                    "Property Value Rate": 10
+                    },
+                   {"Name": "35 Joy Road",
+                    "Value": 50,
+                    "Property Value Rate": 15
+                    }
+                   ]
 
 
-# FUNCTIONS
 def get_valid_int_input(max_input_num):
     """
     This function will deal with all try and excepts errors and int input in general.
@@ -117,74 +51,51 @@ def get_valid_int_input(max_input_num):
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
 
 
-def get_random_event():
+def generate_random_land_value():
     """
-    This function is designed to randomly select/chose an event that will occur in the game world.
-    Parameters are not needed in this function.
-    :return: Returns a string containing the randomly encountered event
+    This function is design to generate a random land with random property value and increase rate.
+    Parameters are not included in this function.
+    :return: This Function will return a dictionary/Hash Table of the land information.
     """
+    index_of_road_names = ["Happy Valley", "Miles", "Morgan", "Beagle", "Eagle", "Mary", "Wake"]
+    random.shuffle(index_of_road_names)
+    generated_land = {"Name": f"{random.randrange(1,101)} {index_of_road_names[0]} Road",
+                      "Value": random.randrange(100, 1000000),
+                      "Property Value Rate": random.randrange(1, 100)}
 
-    # This is an Array of possible events that can occur in the game world.
-    possible_events = ["Combat",
-                       "Quests",
-                       "World Events",  # Events that affect the entire game world such as an earthquake.
-                       "Character Development",  # Events that can level up the player or develop the player skill.
-                       "Item Acquisition",  # Events that results in the acquisition of items.
-                       "Social Interactions"]  # Interactions between local game world residents.
-
-    return random.choice(possible_events)
+    return generated_land
 
 
-def display_player_status_info():
-    """
-    This function is designed to display the player reuse the same code to display the user status window into one.
-    Parameters are not included and required in this function.
-    :return: Returns a null/void value and will pass after running
-    """
-    player_name = player_status_info['Name']
-    player_health = player_status_info['Health']
-    player_active_skills = player_status_info['Active Skills']
-    player_passive_skills = player_status_info['Passive Skills']
-    for element, stat in player_status_info.items():
-        print(f"{element} {stat}")
+def buy_real_estates():
+    print(f"You have ${bank_balance} in your Bank Balance which Estates will you buy?")
+
+    for num in range(3):
+        generated_land = generate_random_land_value()
+        print(f"{num + 1}. {generated_land['Name']} \t Current Value: ${generated_land['Value']:,}")
+
+    land_purchase_choice = get_valid_int_input(3)
+
+
+def sell_real_estates():
+    pass
 
 
 # MAIN
-user_name = input("What would you like to be called? ")
-player_status_info['Name'] = user_name  # Update the status window to the user's inputted name
-
-print(f"Welcome {player_status_info['Name']} to the World After The Fall.")
-print("You will now begin your journey across the dream realm and across the world.")
-print("You will encounter .... blah blah blah")
-
-print("*" * 50)
-
-print("Select your Starting Class")
-for num, game_class in enumerate(index_of_classes):
-    print(f"{num + 1} {game_class['Name']}")
-selected_class = get_valid_int_input(len(index_of_classes))
-player_status_info['Health'] = index_of_classes[selected_class - 1]['Health']
-player_status_info['Active Skills'] = index_of_classes[selected_class - 1]['Active Skills']
-player_status_info['Passive Skills'] = index_of_classes[selected_class - 1]['Passive Skills']
-
-display_player_status_info()
-
-
 game_over = False
 while not game_over:
-
-    if get_random_event() == "Combat":
-        pass
-    elif get_random_event() == "Quests":
-        pass
-    elif get_random_event() == "World Events":
-        pass
-    elif get_random_event() == "Character Development":
-        pass
-    elif get_random_event() == "Item Acquisition":
-        pass
-    elif get_random_event() == "Social Interactions":
+    print(f"DAY {current_day}")
+    print("What do you want to do?")
+    print("1. Buy Real Estates")
+    print("2. Sell Real Estates")
+    print("3. Conserve Money")
+    choice_of_the_day = get_valid_int_input(3)
+    if choice_of_the_day == 1:
+        buy_real_estates()
+    elif choice_of_the_day == 2:
+        sell_real_estates()
+    elif choice_of_the_day == 3:
         pass
     else:
-        print("ERROR 404")
-    game_over = True
+        print("Cannot understand user input")
+
+    current_day += 1
