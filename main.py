@@ -59,7 +59,7 @@ def generate_random_land_value():
     """
     index_of_road_names = ["Happy Valley", "Miles", "Morgan", "Beagle", "Eagle", "Mary", "Wake"]
     random.shuffle(index_of_road_names)
-    generated_land = {"Name": f"{random.randrange(1,101)} {index_of_road_names[0]} Road",
+    generated_land = {"Name": f"{random.randrange(1, 101)} {index_of_road_names[0]} Road",
                       "Value": random.randrange(100, 1000000),
                       "Property Value Rate": random.randrange(1, 100)}
 
@@ -67,13 +67,27 @@ def generate_random_land_value():
 
 
 def buy_real_estates():
-    print(f"You have ${bank_balance} in your Bank Balance which Estates will you buy?")
+    print("*" * 50)
+    print(f"You have ${bank_balance:,} in your Bank Balance which Estates will you buy?")
 
+    # The following code will generate random lands and print them out as options for the user to pick.
+    # This will store all the information inside a list
+    generated_lands = []
     for num in range(3):
         generated_land = generate_random_land_value()
         print(f"{num + 1}. {generated_land['Name']} \t Current Value: ${generated_land['Value']:,}")
+        generated_lands.append(generated_land)
 
+    # The following code will handle user choice on what land he would like to buy
     land_purchase_choice = get_valid_int_input(3)
+    if land_purchase_choice == 1:
+        print(f'You have chosen {generated_lands[0]["Name"]} valued at ${generated_lands[0]["Value"]:,}.')
+    elif land_purchase_choice == 2:
+        print(f'You have chosen {generated_lands[1]["Name"]} valued at ${generated_lands[1]["Value"]:,}.')
+    elif land_purchase_choice == 3:
+        print(f'You have chosen {generated_lands[2]["Name"]} valued at ${generated_lands[2]["Value"]:,}.')
+
+    # Bank Balance Math Aftermath
 
 
 def sell_real_estates():
@@ -83,6 +97,7 @@ def sell_real_estates():
 # MAIN
 game_over = False
 while not game_over:
+    print("*" * 50)
     print(f"DAY {current_day}")
     print("What do you want to do?")
     print("1. Buy Real Estates")
