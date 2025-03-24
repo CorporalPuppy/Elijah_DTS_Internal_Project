@@ -5,9 +5,12 @@ random.randrange(3,9) -> #returns a number between 3 (included) and 9 (not inclu
 THINGS YOU MIGHT ADD:
 add a decrease land value
 add a wait time to help user process information
+add bank loans
+should add interest on loans
 
 CURRENT ISSUES:
-
+land value increase is not effective as of the moment
+bank balances are not updated when buying and then selling the next day
 """
 
 # LIBRARIES
@@ -71,6 +74,13 @@ def generate_random_land_values():
 
 
 def buy_real_estates():
+    """
+    This function is designed to ask the user on which land he would like to buy and deal with the math afterwards.
+    Parameters are not included in this function.
+    :return: This function does not return anything of value.
+    """
+    global bank_balance
+
     print("*" * 50)
     print(f"You have ${bank_balance:,} in your Bank Balance which Estates will you buy?")
 
@@ -82,7 +92,8 @@ def buy_real_estates():
         print(f"{num + 1}. {generated_land['Name']} \t Current Value: ${generated_land['Value']:,}")
         generated_lands.append(generated_land)
 
-    # The following code will handle user choice on what land he would like to buy
+    # The following code will handle user choice on what land he would like to buy.
+    # The following will then displays the user's transaction.
     land_purchase_choice = get_valid_int_input(3)
     if land_purchase_choice == 1:
         land_purchase_choice = generated_lands[0]
@@ -97,31 +108,39 @@ def buy_real_estates():
         print("Logic Error in the System")
         return
 
-    # Bank Balance Math Aftermath
-    after_purchase_balance = bank_balance - land_purchase_choice['Value']
-    print(f"You only have ${after_purchase_balance:,} left after the purchase")
-    # Append generated land to user inventory
+    # The following code will handle the Bank Balance Math after purchase and the update of owned lands by the user.
+    bank_balance = bank_balance - land_purchase_choice['Value']
+    print(f"You only have ${bank_balance:,} left after the purchase")
     owned_lands.append(land_purchase_choice)
-    return
 
 
 def sell_real_estates():
-    print("*" * 50)
-    if owned_lands:
+    """
+    This function is designed to sell the user's lands from the owned_lands.
+    Parameters are not included in this function.
+    :return: This function does not return any data when called.
+    """
+    global bank_balance
 
+    print("*" * 50)
+    if owned_lands:  # Used when the user has a land to sell to begin with.
+
+        # The following will display all the user's lands that he/she has rights on.
         print("Which Real Estate would you like to sell?")
         for num, land in enumerate(owned_lands):
             print(f"{num + 1}. {land['Name']}")
 
+        # The following will ask the user for which land to sell and handle the bank_balance math afterwards.
         land_to_sell = get_valid_int_input(len(owned_lands))
+
         for num, land in enumerate(owned_lands):
             if land_to_sell == num + 1:
-                # Deal with selling math
+                # Delete land from the owned_lands list based on the user selling choice
+                print(f"Sold {land['Name']} to a prestigious investor!! for ${land['Value']:,}")
+                print(f"Current Bank Balance: ${bank_balance:,}")
+                owned_lands.pop(num)
 
-                owned_lands.pop(owned_lands[num])
-
-        print(owned_lands)
-    else:
+    else:  # Otherwise display a notice containing the user having no rights to any land.
         print("You do not currently own any Real Estate to sell")
 
 
@@ -148,9 +167,21 @@ def display_owned_real_estates():
         print("You currently do not own any Real Estate")
 
 
+def update_land_values():
+    if owned_lands:
+        for land in owned_lands:
+            percentage = (land['Property Value Rate'] / 100) + 1
+            # apply to the land value and update it based on the increase amount.
+            land['Value'] = round(land['Value'] * percentage)
+            # update bank balance
+    else:
+        return
+
+
 # MAIN
 game_over = False
 while not game_over:
+
     print("*" * 50)
     print("*" * 50)
     print(f"DAY {current_day}")
@@ -170,5 +201,7 @@ while not game_over:
         display_owned_real_estates()
     else:
         print("Cannot understand user input")
+
+    update_land_values()
 
     current_day += 1
