@@ -7,10 +7,20 @@ add a decrease land value
 add a wait time to help user process information
 add bank loans
 should add interest on loans
+bank seizure land next to a poor man
+world economic depression
+add a credit score
+add a due date for bank loans
 
 CURRENT ISSUES:
-land value increase is not effective as of the moment
-bank balances are not updated when buying and then selling the next day
+balance land prices
+balance property increase value
+fix the mix-up of year and day.
+
+THINGS TO DO IMMEDIATE:
+implement a credit score
+add credit score when selling land
+decrease credit score when due date is not met
 """
 
 # LIBRARIES
@@ -19,6 +29,7 @@ import random
 # VARIABLES
 net_worth = 0
 bank_balance = 1000
+credit_score = 0
 current_day = 0
 
 owned_lands = []
@@ -34,9 +45,10 @@ available_lands = [{"Name": "100 Valley Road",
                    ]
 
 
-def get_valid_int_input(max_input_num):
+def get_valid_int_input(max_input_num, boundary_error=''):
     """
     This function will deal with all try and excepts errors and int input in general.
+    :param boundary_error: This is set to default '' but when specified it will print out said message
     :param max_input_num: This will be the maximum inclusive int the user can pick.
     :return: The function will return the valid number inputted by the user.
     """
@@ -45,14 +57,27 @@ def get_valid_int_input(max_input_num):
         try:
             input_num = int(input("Answer: "))
 
+            # The following code will run if the function was called WITH a custom boundary message.
             # The following code will check whether the inputted number is within valid ranges set in the parameters.
-            if input_num > max_input_num or input_num <= 0:
-                print(f"Please enter a number from 1 to {max_input_num}.")
-            elif 0 < input_num <= max_input_num:
-                found_valid_answer = True
-                return input_num
+            if boundary_error:
+                if input_num > max_input_num or input_num <= 0:
+                    print(boundary_error)
+                elif 0 < input_num <= max_input_num:
+                    found_valid_answer = True
+                    return input_num
+                else:
+                    print(boundary_error)
+
+            # The following code will run if the function was called WITHOUT declaring a custom boundary message.
+            # The following code will check whether the inputted number is within valid ranges set in the parameters.
             else:
-                print(f"Please enter a valid number from 1 to {max_input_num}.")
+                if input_num > max_input_num or input_num <= 0:
+                    print(f"Please enter a number from 1 to {max_input_num}.")
+                elif 0 < input_num <= max_input_num:
+                    found_valid_answer = True
+                    return input_num
+                else:
+                    print(f"Please enter a valid number from 1 to {max_input_num}.")
 
         except ValueError:
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
@@ -137,6 +162,7 @@ def sell_real_estates():
             if land_to_sell == num + 1:
                 # Delete land from the owned_lands list based on the user selling choice
                 print(f"Sold {land['Name']} to a prestigious investor!! for ${land['Value']:,}")
+                bank_balance = bank_balance + land['Value']
                 print(f"Current Bank Balance: ${bank_balance:,}")
                 owned_lands.pop(num)
 
@@ -168,14 +194,35 @@ def display_owned_real_estates():
 
 
 def update_land_values():
+    """
+    This function is designed to increase the land value of lands per game year based on the percent of increase.
+    Parameters are not included in this function.
+    :return: THis function does not return any value or data.
+    """
     if owned_lands:
+
         for land in owned_lands:
-            percentage = (land['Property Value Rate'] / 100) + 1
-            # apply to the land value and update it based on the increase amount.
+            percentage = (land['Property Value Rate'] / 100) + 1  # Convert the int in the value dict into a decimal.
             land['Value'] = round(land['Value'] * percentage)
-            # update bank balance
     else:
         return
+
+
+def bank_loan_application():
+    print("*" * 50)
+    print("How large of a sum would you like to apply for?")
+    amount_to_loan = get_valid_int_input(bank_balance * 10, "Requested amount is outside acceptable range.\n"
+                                                            "Enter a another amount less than the inputted amount.")
+
+    print("BANK LOAN APPLICATION RESULTS")
+    # generate random bank loan results based on bank balance
+    chance_of_success = random.randrange(1, 101)
+
+    if chance_of_success >= 60:
+        print("Your application of ")
+    else:
+        print("The COLL Bank has denied your application to receive a bank loan.")
+        print("We thank you for your patience!")
 
 
 # MAIN
@@ -185,23 +232,32 @@ while not game_over:
     print("*" * 50)
     print("*" * 50)
     print(f"DAY {current_day}")
+
     print("What do you want to do?")
     print("1. Buy Real Estates")
     print("2. Sell Real Estates")
     print("3. Conserve Money")
     print("4. View Owned Real Estates")
-    choice_of_the_day = get_valid_int_input(4)
-    if choice_of_the_day == 1:
+    print("5. Apply for a Bank Loan")
+
+    choice_of_the_day = get_valid_int_input(5)
+    if choice_of_the_day == 1:  # User wants to buy a real estate.
         buy_real_estates()
-    elif choice_of_the_day == 2:
+
+    elif choice_of_the_day == 2:  # User wants to sell an owned estate.
         sell_real_estates()
-    elif choice_of_the_day == 3:
+
+    elif choice_of_the_day == 3:  # User wants to chill all day.
         pass
-    elif choice_of_the_day == 4:
+
+    elif choice_of_the_day == 4:  # User wants to review all owned land estates
         display_owned_real_estates()
+
+    elif choice_of_the_day == 5:  # User wants to apply for a bank loan.
+        bank_loan_application()
+
     else:
         print("Cannot understand user input")
 
     update_land_values()
-
     current_day += 1
