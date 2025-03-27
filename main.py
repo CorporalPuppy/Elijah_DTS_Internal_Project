@@ -13,11 +13,12 @@ add a credit score
 add a due date for bank loans
 
 CURRENT ISSUES:
+deadline of loan
 balance land prices
 balance property increase value
 fix the mix-up of year and day.
 
-THINGS TO DO IMMEDIATE:
+THINGS TO DO IMMEDIATELY:
 implement a credit score
 add credit score when selling land
 decrease credit score when due date is not met
@@ -32,6 +33,7 @@ bank_balance = 1000
 credit_score = 0
 current_day = 0
 
+loaned_amounts = []
 owned_lands = []
 
 available_lands = [{"Name": "100 Valley Road",
@@ -45,10 +47,10 @@ available_lands = [{"Name": "100 Valley Road",
                    ]
 
 
-def get_valid_int_input(max_input_num, boundary_error=''):
+def get_valid_int_input(max_input_num, locked_range=True):
     """
     This function will deal with all try and excepts errors and int input in general.
-    :param boundary_error: This is set to default '' but when specified it will print out said message
+    :param locked_range: This is defaulted to True because user will have specified a boundary range.
     :param max_input_num: This will be the maximum inclusive int the user can pick.
     :return: The function will return the valid number inputted by the user.
     """
@@ -57,20 +59,10 @@ def get_valid_int_input(max_input_num, boundary_error=''):
         try:
             input_num = int(input("Answer: "))
 
-            # The following code will run if the function was called WITH a custom boundary message.
-            # The following code will check whether the inputted number is within valid ranges set in the parameters.
-            if boundary_error:
-                if input_num > max_input_num or input_num <= 0:
-                    print(boundary_error)
-                elif 0 < input_num <= max_input_num:
-                    found_valid_answer = True
-                    return input_num
-                else:
-                    print(boundary_error)
+            # The following code will run if user HAS specified a boundary range.
+            # The following code will check whether the inputted number is within valid ranges set in the parameters
+            if locked_range:
 
-            # The following code will run if the function was called WITHOUT declaring a custom boundary message.
-            # The following code will check whether the inputted number is within valid ranges set in the parameters.
-            else:
                 if input_num > max_input_num or input_num <= 0:
                     print(f"Please enter a number from 1 to {max_input_num}.")
                 elif 0 < input_num <= max_input_num:
@@ -78,6 +70,11 @@ def get_valid_int_input(max_input_num, boundary_error=''):
                     return input_num
                 else:
                     print(f"Please enter a valid number from 1 to {max_input_num}.")
+
+            # The following code will run if user HAS NOT specified a boundary range.
+            # This means that the there is no boundary range specified.
+            else:
+                return input_num
 
         except ValueError:
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
@@ -209,20 +206,63 @@ def update_land_values():
 
 
 def bank_loan_application():
+    """
+    This function is designed to simulate a bank loan application based on chances. (specifics may be subject to change)
+    Parameters are not included in this function.
+    :return: This function does not return any significant data or value to the main line.
+    """
+    global bank_balance
+
     print("*" * 50)
     print("How large of a sum would you like to apply for?")
-    amount_to_loan = get_valid_int_input(bank_balance * 10, "Requested amount is outside acceptable range.\n"
-                                                            "Enter a another amount less than the inputted amount.")
+    amount_to_loan = get_valid_int_input(0, locked_range=False)  # Means there will be no limit to the error detection.
 
     print("BANK LOAN APPLICATION RESULTS")
-    # generate random bank loan results based on bank balance
     chance_of_success = random.randrange(1, 101)
 
-    if chance_of_success >= 60:
-        print("Your application of ")
+    # The following will run if user amount is WITHIN COLL Bank's acceptable range
+    if amount_to_loan <= bank_balance * 100:
+        if chance_of_success >= 10:
+            loan_details = {"Amount": amount_to_loan,
+                            "Deadline": random.randrange(10, 50)}  # This is in game days.
+
+            print(f"Your application of ${amount_to_loan:,} for a LOAN has been ......")
+            print("Successfully approved by our wonderful staff!!!")
+            print(f'The Deadline for the Loaned Amount is in {loan_details["Deadline"]} Days')
+
+            loaned_amounts.append(loan_details)
+            bank_balance = bank_balance + amount_to_loan
+
+        else:
+            print("The COLL Bank has DENIED your application to receive a bank loan. This may be because ...")
+            print(f"you do not have stability for us to TRUST you with ${amount_to_loan:,}.")
+            print("We thank you for your patience!")
+
+    # The following will run if user amount is OUTSIDE COLL Bank's acceptable range
     else:
-        print("The COLL Bank has denied your application to receive a bank loan.")
+        print("The COLL Bank has denied your application to receive a bank loan. This may be because ...")
+        print(f"The applied amount is larger than the amount in your ACCOUNT to HANDLE and RETURN to us.")
         print("We thank you for your patience!")
+
+
+def display_loans():
+    """
+
+    :return:
+    """
+    print("*" * 50)
+    print("*" * 50)
+    if loaned_amounts:
+
+        for num, loan in enumerate(loaned_amounts):
+            print("*" * 50)
+            print(f"LOAN {num + 1}")
+
+            for key, values in loan.items():
+                if key == "Amount":
+                    print(f"{key} :\t${values:,}")
+                elif key == "Deadline":
+                    print(f"{key} :\t{values} Days Left")
 
 
 # MAIN
@@ -239,8 +279,9 @@ while not game_over:
     print("3. Conserve Money")
     print("4. View Owned Real Estates")
     print("5. Apply for a Bank Loan")
+    print("6. View Loans")
 
-    choice_of_the_day = get_valid_int_input(5)
+    choice_of_the_day = get_valid_int_input(6)
     if choice_of_the_day == 1:  # User wants to buy a real estate.
         buy_real_estates()
 
@@ -255,6 +296,9 @@ while not game_over:
 
     elif choice_of_the_day == 5:  # User wants to apply for a bank loan.
         bank_loan_application()
+
+    elif choice_of_the_day == 6:
+        display_loans()
 
     else:
         print("Cannot understand user input")
