@@ -26,6 +26,7 @@ decrease credit score when due date is not met
 
 # LIBRARIES
 import random
+import time
 
 # VARIABLES
 net_worth = 0
@@ -243,7 +244,7 @@ def bank_loan_application():
         print("The COLL Bank has denied your application to receive a bank loan. This may be because ...")
         print(f"The applied amount is larger than the amount in your ACCOUNT to HANDLE and RETURN to us.")
         print("We thank you for your patience!")
-
+    generate_wait_time(10)
 
 def display_loans():
     """
@@ -265,6 +266,19 @@ def display_loans():
                     print(f"{key} :\t{values} Days Left")
 
 
+def generate_wait_time(maximum_wait_time):
+    """
+    This function is designed to add a wait time for the user to process the information displayed before moving on.
+    :param maximum_wait_time: Contains the length of time the dev wants to wait before moving onto the next page.
+    :return: This function does not return any value or data.
+    """
+    random_time = random.randrange(round(maximum_wait_time / 2), maximum_wait_time + 1)
+    for i in range(random_time):
+        print(".", end=' ')
+        time.sleep(1)
+    print()
+
+
 # MAIN
 game_over = False
 while not game_over:
@@ -274,32 +288,30 @@ while not game_over:
     print(f"DAY {current_day}")
 
     print("What do you want to do?")
-    print("1. Buy Real Estates")
-    print("2. Sell Real Estates")
-    print("3. Conserve Money")
+
+    print("Real Estates:")
+    print("1. Conserve Money")
+    print("2. Buy Real Estates")
+    print("3. Sell Real Estates")
     print("4. View Owned Real Estates")
+
+    print("Loans:")
     print("5. Apply for a Bank Loan")
     print("6. View Loans")
 
     choice_of_the_day = get_valid_int_input(6)
-    if choice_of_the_day == 1:  # User wants to buy a real estate.
-        buy_real_estates()
-
-    elif choice_of_the_day == 2:  # User wants to sell an owned estate.
-        sell_real_estates()
-
-    elif choice_of_the_day == 3:  # User wants to chill all day.
+    if choice_of_the_day == 1:
         pass
-
-    elif choice_of_the_day == 4:  # User wants to review all owned land estates
+    elif choice_of_the_day == 2:
+        buy_real_estates()
+    elif choice_of_the_day == 3:
+        sell_real_estates()
+    elif choice_of_the_day == 4:
         display_owned_real_estates()
-
-    elif choice_of_the_day == 5:  # User wants to apply for a bank loan.
+    elif choice_of_the_day == 5:
         bank_loan_application()
-
     elif choice_of_the_day == 6:
         display_loans()
-
     else:
         print("Cannot understand user input")
 
