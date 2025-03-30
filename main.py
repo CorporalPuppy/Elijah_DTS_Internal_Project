@@ -19,6 +19,7 @@ balance property increase value
 fix the mix-up of year and day.
 
 THINGS TO DO IMMEDIATELY:
+balance loan chances
 implement a credit score
 add credit score when selling land
 decrease credit score when due date is not met
@@ -29,7 +30,6 @@ import random
 import time
 
 # VARIABLES
-net_worth = 0
 bank_balance = 1000
 credit_score = 0
 current_day = 0
@@ -246,10 +246,12 @@ def bank_loan_application():
         print("We thank you for your patience!")
     generate_wait_time(10)
 
+
 def display_loans():
     """
-
-    :return:
+    This function is designed to display all the loans of the user and its corresponding information.
+    Parameters are not included in this function.
+    :return: This function does return any significant values/data.
     """
     print("*" * 50)
     print("*" * 50)
@@ -277,6 +279,23 @@ def generate_wait_time(maximum_wait_time):
         print(".", end=' ')
         time.sleep(1)
     print()
+
+
+def update_loans():
+    """
+    This function is designed to update all the loans due dates everyday and will manage what will happen.
+    Parameters are not included in this function.
+    :return: This function does not return any significant data or value to the main line.
+    """
+    if loaned_amounts:
+        for loan in loaned_amounts:
+            if loan['Deadline'] <= 0:
+                print("OVERDUE LOAN")
+            loan['Deadline'] -= 1
+
+
+def bank_seizure(loan):
+    pass
 
 
 # MAIN
@@ -315,5 +334,6 @@ while not game_over:
     else:
         print("Cannot understand user input")
 
+    update_loans()
     update_land_values()
     current_day += 1
