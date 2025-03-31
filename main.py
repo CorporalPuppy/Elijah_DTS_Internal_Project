@@ -19,6 +19,7 @@ balance property increase value
 fix the mix-up of year and day.
 
 THINGS TO DO IMMEDIATELY:
+fix inbox notice of loans repeating when due
 balance loan chances
 implement a credit score
 add credit score when selling land
@@ -34,6 +35,7 @@ bank_balance = 1000
 credit_score = 0
 current_day = 0
 
+inbox_notices = []
 loaned_amounts = []
 owned_lands = []
 
@@ -224,7 +226,8 @@ def bank_loan_application():
     # The following will run if user amount is WITHIN COLL Bank's acceptable range
     if amount_to_loan <= bank_balance * 100:
         if chance_of_success >= 10:
-            loan_details = {"Amount": amount_to_loan,
+            loan_details = {"Date": current_day,  # This is the game day during the application
+                            "Amount": amount_to_loan,
                             "Deadline": random.randrange(10, 50)}  # This is in game days.
 
             print(f"Your application of ${amount_to_loan:,} for a LOAN has been ......")
@@ -262,6 +265,8 @@ def display_loans():
             print(f"LOAN {num + 1}")
 
             for key, values in loan.items():
+                if key == "Date":
+                    print(f"{key} :\tDay {values}")
                 if key == "Amount":
                     print(f"{key} :\t${values:,}")
                 elif key == "Deadline":
@@ -288,9 +293,12 @@ def update_loans():
     :return: This function does not return any significant data or value to the main line.
     """
     if loaned_amounts:
-        for loan in loaned_amounts:
-            if loan['Deadline'] <= 0:
-                print("OVERDUE LOAN")
+        for i in range(loaned_amounts):
+            if loaned_amounts[i]['Deadline'] <= 0:
+                for notice in inbox_notices:
+                    if loaned_amounts[i]['Date'] == notice:
+                        pass
+                inbox_notices.append("OVERDUE LOAN")
             loan['Deadline'] -= 1
 
 
@@ -317,6 +325,9 @@ while not game_over:
     print("Loans:")
     print("5. Apply for a Bank Loan")
     print("6. View Loans")
+
+    if inbox_notices:
+        print(f"INBOX: {inbox_notices}")
 
     choice_of_the_day = get_valid_int_input(6)
     if choice_of_the_day == 1:
