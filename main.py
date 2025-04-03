@@ -19,6 +19,7 @@ balance property increase value
 fix the mix-up of year and day.
 
 THINGS TO DO IMMEDIATELY:
+view loans not working right
 fix inbox notice of loans repeating when due
 balance loan chances
 implement a credit score
@@ -35,7 +36,7 @@ bank_balance = 1000
 credit_score = 0
 current_day = 0
 
-inbox_notices = {"Overdue Loans": [{},{}],
+inbox_notices = {"Overdue Loans": [],
                  }
 
 # format
@@ -45,7 +46,7 @@ loan_details = {"Date": current_day,
                 "Deadline": countdown_to_deadline
                 } 
 """
-loaned_amounts = [{}, {}]
+loaned_amounts = []
 owned_lands = []
 
 available_lands = [{"Name": "100 Valley Road",
@@ -302,7 +303,11 @@ def update_loans():
     :return: This function does not return any significant data or value to the main line.
     """
     if loaned_amounts:
-        # update every single loan deadlines to minus the date
+        # update every single loan deadlines to minus the date every day
+        for loan in loaned_amounts:
+            for keys, values in loan.items():
+                if keys == "Deadline":
+                    loan['Deadline'] = loan['Deadline'] - 1
 
         # Check CURRENT loans for any overdue amounts:
         overdue_loans = []  # contains the loans that are overdue
@@ -310,29 +315,38 @@ def update_loans():
             for keys, values in loan.items():
                 if keys == "Deadline" and values <= 0:
                     overdue_loans.append(loan)
-                elif keys == "Deadline" and values > 0:
-                    # update the date
-                    pass
 
-        # store the date of application for all overdue loans in a list
+        # store the date of application for all overdue loans that are INSIDE the inbox
         overdue_loans_date = []
         for mail_type, data in inbox_notices.items():
             if mail_type == "Overdue Loans":
-                if not inbox_notices[mail_type]:
-                    print('False')
-                else:
-                    for loan in inbox_notices[mail_type]:
+                if data:
+                    print(data)
+                    for loan in data:
                         for keys, values in loan.items():
                             if keys == "Date":
                                 overdue_loans_date.append(values)
 
         # Check if the overdue amount is already in the mailbox
-        """
+        # only runs if there is an overdue loan in the overdue_loans list
+        print(overdue_loans)
+        print(overdue_loans_date)
         for loan in overdue_loans:
             for keys, values in loan.items():
-                for days in overdue_loans_date:
-                if keys == "Date" and values ==
-        """
+                # runs of keys match and there ARE items in mailbox
+                if keys == "Date" and overdue_loans_date:
+                    for days in overdue_loans_date:
+                        print(f"{values} and {days}")
+                        if values == days:
+                            # already in side the inbox
+                            pass
+                        else:
+                            pass
+                            # not in the inbox
+
+                # else there is nothing in mailbox
+                elif not overdue_loans_date: # runs if there ARE due loans but NOT INSIDE mailbox
+                    inbox_notices['Overdue Loans'].append(loan)
 
         # if not then append into the inbox
 
