@@ -13,13 +13,17 @@ add a credit score
 add a due date for bank loans
 
 CURRENT ISSUES:
+add a strong a narrative
 deadline of loan
 balance land prices
 balance property increase value
 fix the mix-up of year and day.
 
 THINGS TO DO IMMEDIATELY:
-fix inbox notice of loans repeating when due
+restart option
+add game over
+add intro and tutorial
+
 balance loan chances
 implement a credit score
 add credit score when selling land
@@ -90,6 +94,21 @@ def get_valid_int_input(max_input_num, locked_range=True):
 
         except ValueError:
             print("Please enter a number e.g. 1, 2, 3, ... etc.")
+
+
+def display_intro():
+    """
+    This function is intended to inform the user on what to do.
+    Parameters are not included in this function.
+    :return: Does not return any significant values or data.
+    """
+    print("Welcome to 'Road to Riches' wherein we simulate YOUR road to riches.")
+    print("Here are the details")
+    print("GOAL: Reach $1 Trillion before Elon Musk does (100 days)")
+    print("You must buy and sell real estates wisely to earn more money each day.")
+    print("You only have 1 move per day which will limit the things you can do.")
+    print("Good Luck!!!")
+    generate_wait_time(10)
 
 
 def generate_random_land_values():
@@ -330,35 +349,58 @@ def update_loans():
 
         # Check if the overdue amount is already in the mailbox
         # only runs if there is an overdue loan in the overdue_loans list
-        print(overdue_loans)
         for loan in overdue_loans:
-            for keys, values in loan.items():
-                # runs of keys match and there ARE items in mailbox
-                if keys == "Date" and overdue_loans_date:
-                    already_in_mail = False
+            # There is SOMETHING in the MAILBOX
+            if overdue_loans_date:
+                for keys, values in loan.items():
+                    # runs if the key,value is on date section of the dictionary
+                    if keys == "Date":
+                        already_in_mail = False
 
-                    # THERE IS a due loan and searching
-                    for days in overdue_loans_date:
-                        if values == days:
-                            already_in_mail = True  # found a matching loan inside the MAILBOX
+                        # THERE IS a due loan and searching
+                        for days in overdue_loans_date:
+                            if values == days:
+                                already_in_mail = True  # found a matching loan inside the MAILBOX
 
-                    # THERE IS a due loan but not found in MAIL
-                    if not already_in_mail:
-                        inbox_notices['Overdue Loans'].append(loan)
+                        # THERE IS a due loan but not found in MAIL
+                        if not already_in_mail:
+                            inbox_notices['Overdue Loans'].append(loan)
 
-                # There is NOTHING in the mailbox
-                elif not overdue_loans_date:  # runs if there ARE due loans but mailbox is EMPTY
-                    for due_loan in overdue_loans:
-                        inbox_notices['Overdue Loans'].append(due_loan)
+            # There is NOTHING in the mailbox
+            else:
+                inbox_notices['Overdue Loans'].append(loan)
 
 
 def bank_seizure(loan):
     pass
 
 
+def display_game_over():
+    """
+    This function is intended to mock and laugh at the user rage-quit (jk don't NA me)
+    Parameters are not included in this function.
+    :return: Does not return any significant value or data.
+    """
+    print("What?!?!? You couldn't beat Elon Musk to $1 Trillion???")
+    print("Man you suck ... You know")
+    print("Life never gives out second chances for free soo...")
+    print("Why should I? When my entire purpose here is to see you writhe in despair")
+    generate_wait_time(5)
+    print("****** GAME OVER ******")
+
+
+def display_game_completed():
+    pass
+
+
 # MAIN
 game_over = False
-while not game_over:
+goal_reached = False
+while not game_over or not goal_reached:
+    if current_day > 100 and bank_balance < 1000000000000:
+        game_over = True
+    elif current_day > 100 and bank_balance >= 1000000000000:
+        goal_reached = True
 
     print("*" * 50)
     print("*" * 50)
@@ -398,3 +440,10 @@ while not game_over:
     update_loans()
     update_land_values()
     current_day += 1
+
+if game_over:
+    display_game_over()
+elif goal_reached:
+    display_game_completed()
+else:
+    print("Logical Error - please refer to development department or refer to relevant staff")
