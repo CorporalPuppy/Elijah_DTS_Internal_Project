@@ -11,30 +11,22 @@ bank seizure land next to a poor man
 world economic depression
 add a credit score
 add a due date for bank loans
-
-CURRENT ISSUES:
-add a strong a narrative
-deadline of loan
-balance land prices
-balance property increase value
-fix the mix-up of year and day.
-
-THINGS TO DO IMMEDIATELY:
-restart option
-add game over
-add intro and tutorial
-
-balance loan chances
 implement a credit score
 add credit score when selling land
 decrease credit score when due date is not met
+
+THINGS TO DO IMMEDIATELY:
+add wait times
+penalty for half a mill
+use a function for displaying loans (dictionaries)
+
+balance loan chances
 """
 
 # LIBRARIES
 import random  # Used for random.randrange() function
 import time  # Used for time.sleep() function
-import os  # Used for
-import sys
+
 
 # VARIABLES
 bank_balance = 1000
@@ -98,13 +90,18 @@ def display_intro():
     Parameters are not included in this function.
     :return: Does not return any significant values or data.
     """
+    print("*" * 50)
     print("Welcome to 'Road to Riches' wherein we simulate YOUR road to riches.")
     print("Here are the details")
     print("GOAL: Reach $1 Trillion before Elon Musk does (100 days)")
     print("You must buy and sell real estates wisely to earn more money each day.")
     print("You only have 1 move per day which will limit the things you can do.")
+    print("Notes:")
+    print("Loans will be automatically returned using your bank balance")
+    print("Overdue Loans are automatically deducted from your bank balance")
+    print("You also cannot be more than $500,000 in debt.")
     print("Good Luck!!!")
-    generate_wait_time(10)
+    generate_wait_time(20)
 
 
 def generate_random_land_values():
@@ -124,7 +121,7 @@ def generate_random_land_values():
 
 def buy_real_estates():
     """
-    This function is designed to ask the user on which land he would like to buy and deal with the math afterwards.
+    This function is designed to ask the user on which land he would like to buy and deal with the math afterward.
     Parameters are not included in this function.
     :return: This function does not return anything of value.
     """
@@ -140,10 +137,11 @@ def buy_real_estates():
         generated_land = generate_random_land_values()
         print(f"{num + 1}. {generated_land['Name']} \t Current Value: ${generated_land['Value']:,}")
         generated_lands.append(generated_land)
+    print("4. Return")
 
     # The following code will handle user choice on what land he would like to buy.
     # The following will then displays the user's transaction.
-    land_purchase_choice = get_valid_int_input(3)
+    land_purchase_choice = get_valid_int_input(4)
     if land_purchase_choice == 1:
         land_purchase_choice = generated_lands[0]
         print(f'You have chosen {land_purchase_choice["Name"]} valued at ${land_purchase_choice["Value"]:,}.')
@@ -153,6 +151,8 @@ def buy_real_estates():
     elif land_purchase_choice == 3:
         land_purchase_choice = generated_lands[2]
         print(f'You have chosen {land_purchase_choice["Name"]} valued at ${land_purchase_choice["Value"]:,}.')
+    elif land_purchase_choice == 4:
+        return
     else:
         print("Logic Error in the System")
         return
@@ -178,9 +178,14 @@ def sell_real_estates():
         print("Which Real Estate would you like to sell?")
         for num, land in enumerate(owned_lands):
             print(f"{num + 1}. {land['Name']}")
+        print(f"{len(owned_lands) + 1}. Return")  # Option to return to main menu
 
-        # The following will ask the user for which land to sell and handle the bank_balance math afterwards.
-        land_to_sell = get_valid_int_input(len(owned_lands))
+        # The following will ask the user for which land to sell and handle the bank_balance math afterward.
+        land_to_sell = get_valid_int_input(len(owned_lands) + 1)
+
+        # This will check if the choice was to return and deal with it accordingly
+        if land_to_sell == len(owned_lands) + 1:
+            return
 
         for num, land in enumerate(owned_lands):
             if land_to_sell == num + 1:
@@ -295,6 +300,8 @@ def display_loans():
                     print(f"{key} :\t${values:,}")
                 elif key == "Deadline":
                     print(f"{key} :\t{values} Days Left")
+    else:
+        print("You do not currently have any Loan")
 
 
 def generate_wait_time(maximum_wait_time):
@@ -312,10 +319,12 @@ def generate_wait_time(maximum_wait_time):
 
 def update_loans():
     """
-    This function is designed to update all the loans due dates everyday and will manage what will happen.
+    This function is designed to update all the loans due dates every day and will manage what will happen.
     Parameters are not included in this function.
     :return: This function does not return any significant data or value to the main line.
     """
+    global bank_balance
+
     if loaned_amounts:
         # update every single loan deadlines to minus the date every day
         for loan in loaned_amounts:
@@ -366,9 +375,30 @@ def update_loans():
             else:
                 inbox_notices['Overdue Loans'].append(loan)
 
+        # Runs if loan is already 10 days old inside the mailbox
+        # Automatically deduct loan
+        if inbox_notices['Overdue Loans']:
 
-def bank_seizure(loan):
-    pass
+            # This is intended to check for all the loans that as
+            mail_to_remove = []
+            for num, loan in enumerate(inbox_notices['Overdue Loans']):
+                for keys, values in loan.items():
+                    if keys == "Deadline" and values < -10:
+                        bank_balance -= inbox_notices['Overdue Loans'][num]['Amount']
+                        mail_to_remove.append(loan)
+
+            for items in mail_to_remove:
+                inbox_notices['Overdue Loans'].remove(items)
+
+            # The following is just a reworded version of the above.
+            # This is however for the loans in loaned_amounts
+            loan_to_remove = []
+            for num, loan in enumerate(loaned_amounts):
+                for keys, values in loan.items():
+                    if keys == "Deadline" and values < -10:
+                        loan_to_remove.append(loan)
+            for items in loan_to_remove:
+                loaned_amounts.remove(items)
 
 
 def display_game_over():
@@ -377,6 +407,7 @@ def display_game_over():
     Parameters are not included in this function.
     :return: Does not return any significant value or data.
     """
+    print("*" * 50)
     print("What?!?!? You couldn't beat Elon Musk to $1 Trillion???")
     print("Man you suck ... You know")
     print("Life never gives out second chances for free soo...")
@@ -386,7 +417,7 @@ def display_game_over():
 
 
 def display_game_completed():
-    pass
+    print("*" * 50)
     print("WOW!! You actually beat Elon Musk to $1 Trillion before day 100!?!?!?")
     print("You have my humblest respect!!!")
     print("Thank you for playing this game")
@@ -406,13 +437,17 @@ def display_misc_menu():
     print("How can we help you?")
     print("1. RESTART RUN")
     print("2. QUIT GAME")
-    misc_input = get_valid_int_input(2)
+    print("3. RETURN")
+    misc_input = get_valid_int_input(3)
 
     if misc_input == 1:
         quit_run = True
 
     elif misc_input == 2:
         quit()
+
+    else:
+        pass
 
 
 def reset_run():
@@ -460,13 +495,18 @@ def main():
 
     while not game_over and not goal_reached and not quit_run:
 
+        # Checks if user has reached the goal or failed the goal or has reached a suffering debt
         if current_day > 100 and bank_balance < 1000000000000:
             game_over = True
         elif current_day > 100 and bank_balance >= 1000000000000:
             goal_reached = True
+        if bank_balance < -500000:
+            game_over = True
 
         print("*" * 50)
         print("*" * 50)
+
+        # Prints out all the option the user can pick from
         print(f"DAY {current_day}")
 
         print("What do you want to do?")
@@ -484,9 +524,17 @@ def main():
         print("Misc:")
         print("7. MAIN MENU")
 
-        if inbox_notices:
-            print(f"INBOX: {inbox_notices}")
+        # Display Inbox Notices if there are any
+        if inbox_notices['Overdue Loans']:
+            print("*" * 50)
+            print("INBOX NOTICE!!!! Loan DUE")
+            for loans in inbox_notices['Overdue Loans']:
+                for keys, values in loans.items():
+                    print(f"{keys}: {values}")
+            print("*" * 50)
 
+
+        # Handle what happens to each path
         choice_of_the_day = get_valid_int_input(7)
         if choice_of_the_day == 1:
             pass
@@ -505,6 +553,7 @@ def main():
         else:
             print("Cannot understand user input")
 
+        # incrementing values and variables
         update_loans()
         update_land_values()
         current_day += 1
@@ -519,5 +568,6 @@ def main():
 # MAIN
 sun_rises_on_the_west = False
 while not sun_rises_on_the_west:
+    display_intro()
     reset_run()
     main()
