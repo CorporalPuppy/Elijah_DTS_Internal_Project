@@ -393,6 +393,21 @@ def display_game_completed():
     pass
 
 
+def display_menu():
+    pass
+    print("*" * 50)
+    print("How can we help you?")
+    print("1. RESTART RUN")
+    print("2. QUIT GAME")
+    misc_input = get_valid_int_input(2)
+
+    if misc_input == 1:
+        pass
+        # restart game
+    elif misc_input == 2:
+        quit()
+
+
 # MAIN
 game_over = False
 goal_reached = False
@@ -418,10 +433,13 @@ while not game_over or not goal_reached:
     print("5. Apply for a Bank Loan")
     print("6. View Loans")
 
+    print("Misc:")
+    print("7. MAIN MENU")
+
     if inbox_notices:
         print(f"INBOX: {inbox_notices}")
 
-    choice_of_the_day = get_valid_int_input(6)
+    choice_of_the_day = get_valid_int_input(7)
     if choice_of_the_day == 1:
         pass
     elif choice_of_the_day == 2:
@@ -434,6 +452,8 @@ while not game_over or not goal_reached:
         bank_loan_application()
     elif choice_of_the_day == 6:
         display_loans()
+    elif choice_of_the_day == 7:
+        display_menu()
     else:
         print("Cannot understand user input")
 
