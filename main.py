@@ -31,8 +31,10 @@ decrease credit score when due date is not met
 """
 
 # LIBRARIES
-import random
-import time
+import random  # Used for random.randrange() function
+import time  # Used for time.sleep() function
+import os  # Used for
+import sys
 
 # VARIABLES
 bank_balance = 1000
@@ -52,15 +54,9 @@ loan_details = {"Date": current_day,
 loaned_amounts = []
 owned_lands = []
 
-available_lands = [{"Name": "100 Valley Road",
-                    "Value": 1000,
-                    "Property Value Rate": 10
-                    },
-                   {"Name": "35 Joy Road",
-                    "Value": 50,
-                    "Property Value Rate": 15
-                    }
-                   ]
+quit_run = False
+game_over = False
+goal_reached = False
 
 
 def get_valid_int_input(max_input_num, locked_range=True):
@@ -391,10 +387,21 @@ def display_game_over():
 
 def display_game_completed():
     pass
+    print("WOW!! You actually beat Elon Musk to $1 Trillion before day 100!?!?!?")
+    print("You have my humblest respect!!!")
+    print("Thank you for playing this game")
+    for i in range(7):
+        print("\n")
 
 
-def display_menu():
-    pass
+def display_misc_menu():
+    """
+    This function is used when the user wants to open the settings or misc settings.
+    This handles what happens when the user wants to restart or quit the game.
+    :return:
+    """
+    global quit_run
+
     print("*" * 50)
     print("How can we help you?")
     print("1. RESTART RUN")
@@ -402,68 +409,115 @@ def display_menu():
     misc_input = get_valid_int_input(2)
 
     if misc_input == 1:
-        pass
-        # restart game
+        quit_run = True
+
     elif misc_input == 2:
         quit()
 
 
+def reset_run():
+    """
+    THis function is going to be used to reset all the variables and game data for a new user.
+    :return:
+    """
+    global bank_balance
+    global credit_score
+    global current_day
+
+    global inbox_notices
+
+    global loaned_amounts
+    global owned_lands
+
+    global quit_run
+    global game_over
+    global goal_reached
+
+    bank_balance = 1000
+    credit_score = 0
+    current_day = 0
+
+    inbox_notices = {"Overdue Loans": [],
+                     }
+
+    loaned_amounts = []
+    owned_lands = []
+
+    quit_run = False
+    game_over = False
+    goal_reached = False
+
+
+def main():
+    """
+    This function is the main logic and everyday user choice handler input.
+    Parameters are not included in this function.
+    :return: This does not return any significant values or data.
+    """
+    global current_day
+    global goal_reached
+    global game_over
+
+    while not game_over and not goal_reached and not quit_run:
+
+        if current_day > 100 and bank_balance < 1000000000000:
+            game_over = True
+        elif current_day > 100 and bank_balance >= 1000000000000:
+            goal_reached = True
+
+        print("*" * 50)
+        print("*" * 50)
+        print(f"DAY {current_day}")
+
+        print("What do you want to do?")
+
+        print("Real Estates:")
+        print("1. Conserve Money")
+        print("2. Buy Real Estates")
+        print("3. Sell Real Estates")
+        print("4. View Owned Real Estates")
+
+        print("Loans:")
+        print("5. Apply for a Bank Loan")
+        print("6. View Loans")
+
+        print("Misc:")
+        print("7. MAIN MENU")
+
+        if inbox_notices:
+            print(f"INBOX: {inbox_notices}")
+
+        choice_of_the_day = get_valid_int_input(7)
+        if choice_of_the_day == 1:
+            pass
+        elif choice_of_the_day == 2:
+            buy_real_estates()
+        elif choice_of_the_day == 3:
+            sell_real_estates()
+        elif choice_of_the_day == 4:
+            display_owned_real_estates()
+        elif choice_of_the_day == 5:
+            bank_loan_application()
+        elif choice_of_the_day == 6:
+            display_loans()
+        elif choice_of_the_day == 7:
+            display_misc_menu()
+        else:
+            print("Cannot understand user input")
+
+        update_loans()
+        update_land_values()
+        current_day += 1
+
+    # The following will handle all the END/FINAL results to the game.
+    if game_over:
+        display_game_over()
+    elif goal_reached:
+        display_game_completed()
+
+
 # MAIN
-game_over = False
-goal_reached = False
-while not game_over or not goal_reached:
-    if current_day > 100 and bank_balance < 1000000000000:
-        game_over = True
-    elif current_day > 100 and bank_balance >= 1000000000000:
-        goal_reached = True
-
-    print("*" * 50)
-    print("*" * 50)
-    print(f"DAY {current_day}")
-
-    print("What do you want to do?")
-
-    print("Real Estates:")
-    print("1. Conserve Money")
-    print("2. Buy Real Estates")
-    print("3. Sell Real Estates")
-    print("4. View Owned Real Estates")
-
-    print("Loans:")
-    print("5. Apply for a Bank Loan")
-    print("6. View Loans")
-
-    print("Misc:")
-    print("7. MAIN MENU")
-
-    if inbox_notices:
-        print(f"INBOX: {inbox_notices}")
-
-    choice_of_the_day = get_valid_int_input(7)
-    if choice_of_the_day == 1:
-        pass
-    elif choice_of_the_day == 2:
-        buy_real_estates()
-    elif choice_of_the_day == 3:
-        sell_real_estates()
-    elif choice_of_the_day == 4:
-        display_owned_real_estates()
-    elif choice_of_the_day == 5:
-        bank_loan_application()
-    elif choice_of_the_day == 6:
-        display_loans()
-    elif choice_of_the_day == 7:
-        display_menu()
-    else:
-        print("Cannot understand user input")
-
-    update_loans()
-    update_land_values()
-    current_day += 1
-
-if game_over:
-    display_game_over()
-elif goal_reached:
-    display_game_completed()
-else:
-    print("Logical Error - please refer to development department or refer to relevant staff")
+sun_rises_on_the_west = False
+while not sun_rises_on_the_west:
+    reset_run()
+    main()
