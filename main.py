@@ -17,7 +17,6 @@ decrease credit score when due date is not met
 
 THINGS TO DO IMMEDIATELY:
 add wait times
-penalty for half a mill
 use a function for displaying loans (dictionaries)
 
 balance loan chances
@@ -99,7 +98,7 @@ def display_intro():
     print("Notes:")
     print("Loans will be automatically returned using your bank balance")
     print("Overdue Loans are automatically deducted from your bank balance")
-    print("You also cannot be more than $500,000 in debt.")
+    print("You also cannot be more than $5,000,000 in debt.")
     print("Good Luck!!!")
     generate_wait_time(20)
 
@@ -161,7 +160,7 @@ def buy_real_estates():
     bank_balance = bank_balance - land_purchase_choice['Value']
     print(f"You only have ${bank_balance:,} left after the purchase")
     owned_lands.append(land_purchase_choice)
-
+    generate_wait_time(10)
 
 def sell_real_estates():
     """
@@ -197,7 +196,7 @@ def sell_real_estates():
 
     else:  # Otherwise display a notice containing the user having no rights to any land.
         print("You do not currently own any Real Estate to sell")
-
+    generate_wait_time(10)
 
 def display_owned_real_estates():
     """
@@ -220,6 +219,7 @@ def display_owned_real_estates():
 
     else:
         print("You currently do not own any Real Estate")
+    generate_wait_time(10)
 
 
 def update_land_values():
@@ -302,6 +302,7 @@ def display_loans():
                     print(f"{key} :\t{values} Days Left")
     else:
         print("You do not currently have any Loan")
+    generate_wait_time(10)
 
 
 def generate_wait_time(maximum_wait_time):
@@ -414,6 +415,7 @@ def display_game_over():
     print("Why should I? When my entire purpose here is to see you writhe in despair")
     generate_wait_time(5)
     print("****** GAME OVER ******")
+    quit()
 
 
 def display_game_completed():
@@ -421,8 +423,7 @@ def display_game_completed():
     print("WOW!! You actually beat Elon Musk to $1 Trillion before day 100!?!?!?")
     print("You have my humblest respect!!!")
     print("Thank you for playing this game")
-    for i in range(7):
-        print("\n")
+    quit()
 
 
 def display_misc_menu():
@@ -442,12 +443,12 @@ def display_misc_menu():
 
     if misc_input == 1:
         quit_run = True
-
     elif misc_input == 2:
         quit()
-
     else:
         pass
+
+    generate_wait_time(4)
 
 
 def reset_run():
@@ -500,7 +501,7 @@ def main():
             game_over = True
         elif current_day > 100 and bank_balance >= 1000000000000:
             goal_reached = True
-        if bank_balance < -500000:
+        if bank_balance < -5000000:
             game_over = True
 
         print("*" * 50)
@@ -558,6 +559,9 @@ def main():
         update_land_values()
         current_day += 1
 
+        print("Its already the next day?")
+        generate_wait_time(10)
+
     # The following will handle all the END/FINAL results to the game.
     if game_over:
         display_game_over()
@@ -568,6 +572,9 @@ def main():
 # MAIN
 sun_rises_on_the_west = False
 while not sun_rises_on_the_west:
-    display_intro()
+    for i in range(10):
+        print('\n')
+
     reset_run()
+    display_intro()
     main()
