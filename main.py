@@ -16,7 +16,6 @@ add credit score when selling land
 decrease credit score when due date is not met
 
 THINGS TO DO IMMEDIATELY:
-add wait times
 use a function for displaying loans (dictionaries)
 
 balance loan chances
@@ -25,7 +24,6 @@ balance loan chances
 # LIBRARIES
 import random  # Used for random.randrange() function
 import time  # Used for time.sleep() function
-
 
 # VARIABLES
 bank_balance = 1000
@@ -96,7 +94,7 @@ def display_intro():
     print("You must buy and sell real estates wisely to earn more money each day.")
     print("You only have 1 move per day which will limit the things you can do.")
     print("Notes:")
-    print("Loans will be automatically returned using your bank balance")
+    print("Loans will be automatically refunded using your bank balance")
     print("Overdue Loans are automatically deducted from your bank balance")
     print("You also cannot be more than $5,000,000 in debt.")
     print("Good Luck!!!")
@@ -162,6 +160,7 @@ def buy_real_estates():
     owned_lands.append(land_purchase_choice)
     generate_wait_time(10)
 
+
 def sell_real_estates():
     """
     This function is designed to sell the user's lands from the owned_lands.
@@ -197,6 +196,7 @@ def sell_real_estates():
     else:  # Otherwise display a notice containing the user having no rights to any land.
         print("You do not currently own any Real Estate to sell")
     generate_wait_time(10)
+
 
 def display_owned_real_estates():
     """
@@ -288,18 +288,7 @@ def display_loans():
     print("*" * 50)
     print("*" * 50)
     if loaned_amounts:
-
-        for num, loan in enumerate(loaned_amounts):
-            print("*" * 50)
-            print(f"LOAN {num + 1}")
-
-            for key, values in loan.items():
-                if key == "Date":
-                    print(f"{key} :\tDay {values}")
-                if key == "Amount":
-                    print(f"{key} :\t${values:,}")
-                elif key == "Deadline":
-                    print(f"{key} :\t{values} Days Left")
+        unpack_display_loans(loaned_amounts)
     else:
         print("You do not currently have any Loan")
     generate_wait_time(10)
@@ -376,30 +365,46 @@ def update_loans():
             else:
                 inbox_notices['Overdue Loans'].append(loan)
 
-        # Runs if loan is already 10 days old inside the mailbox
+        # Checks if loans in either loaned_amounts or mailbox is -10 days due
         # Automatically deduct loan
         if inbox_notices['Overdue Loans']:
+            remove_deduct_loans(inbox_notices['Overdue Loans'], bank_deduct=True)
+            remove_deduct_loans(loaned_amounts)
 
-            # This is intended to check for all the loans that as
-            mail_to_remove = []
-            for num, loan in enumerate(inbox_notices['Overdue Loans']):
-                for keys, values in loan.items():
-                    if keys == "Deadline" and values < -10:
-                        bank_balance -= inbox_notices['Overdue Loans'][num]['Amount']
-                        mail_to_remove.append(loan)
 
-            for items in mail_to_remove:
-                inbox_notices['Overdue Loans'].remove(items)
+def unpack_display_loans(list_of_loans):
+    for num, loan in enumerate(list_of_loans):
+        print("*" * 50)
+        print(f"DUE LOAN {num + 1}")
 
-            # The following is just a reworded version of the above.
-            # This is however for the loans in loaned_amounts
-            loan_to_remove = []
-            for num, loan in enumerate(loaned_amounts):
-                for keys, values in loan.items():
-                    if keys == "Deadline" and values < -10:
-                        loan_to_remove.append(loan)
-            for items in loan_to_remove:
-                loaned_amounts.remove(items)
+        for key, values in loan.items():
+            if key == "Date":
+                print(f"{key} :\tDay {values}")
+            if key == "Amount":
+                print(f"{key} :\t${values:,}")
+            elif key == "Deadline":
+                print(f"{key} :\t{values} Days Left")
+
+
+def remove_deduct_loans(loan_dict, bank_deduct=False):
+    """
+    This function is intended to check if the loans in both mail and loaned_amounts have reached the due date and
+        act accordingly.
+    :param loan_dict: contains the 2D List (List of Dictionaries) where we check for due loans.
+    :param bank_deduct: false if the checked amount will not deduct to bank
+    :return: This function does not return any significant values or data.
+    """
+    global bank_balance
+
+    to_remove = []
+    for num, loan in enumerate(loan_dict):
+        for keys, values in loan.items():
+            if keys == "Deadline" and values < -10:
+                if bank_deduct:
+                    bank_balance -= loan_dict[num]['Amount']
+                to_remove.append(loan)
+    for items in to_remove:
+        loan_dict.remove(items)
 
 
 def display_game_over():
@@ -497,9 +502,9 @@ def main():
     while not game_over and not goal_reached and not quit_run:
 
         # Checks if user has reached the goal or failed the goal or has reached a suffering debt
-        if current_day > 100 and bank_balance < 1000000000000:
+        if current_day >= 100 and bank_balance < 1000000000000:
             game_over = True
-        elif current_day > 100 and bank_balance >= 1000000000000:
+        elif current_day >= 100 and bank_balance >= 1000000000000:
             goal_reached = True
         if bank_balance < -5000000:
             game_over = True
@@ -509,9 +514,9 @@ def main():
 
         # Prints out all the option the user can pick from
         print(f"DAY {current_day}")
-
+        print(f"Bank Balance: ${bank_balance:,}")
+        print()
         print("What do you want to do?")
-
         print("Real Estates:")
         print("1. Conserve Money")
         print("2. Buy Real Estates")
@@ -533,7 +538,6 @@ def main():
                 for keys, values in loans.items():
                     print(f"{keys}: {values}")
             print("*" * 50)
-
 
         # Handle what happens to each path
         choice_of_the_day = get_valid_int_input(7)
