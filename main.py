@@ -16,7 +16,7 @@ add credit score when selling land
 decrease credit score when due date is not met
 
 THINGS TO DO IMMEDIATELY:
-use a function for displaying loans (dictionaries)
+use input() instead of wait
 
 balance loan chances
 """
@@ -98,7 +98,7 @@ def display_intro():
     print("Overdue Loans are automatically deducted from your bank balance")
     print("You also cannot be more than $5,000,000 in debt.")
     print("Good Luck!!!")
-    generate_wait_time(20)
+    generate_wait_time(20, True)
 
 
 def generate_random_land_values():
@@ -158,7 +158,7 @@ def buy_real_estates():
     bank_balance = bank_balance - land_purchase_choice['Value']
     print(f"You only have ${bank_balance:,} left after the purchase")
     owned_lands.append(land_purchase_choice)
-    generate_wait_time(10)
+    generate_wait_time(10, True)
 
 
 def sell_real_estates():
@@ -195,7 +195,7 @@ def sell_real_estates():
 
     else:  # Otherwise display a notice containing the user having no rights to any land.
         print("You do not currently own any Real Estate to sell")
-    generate_wait_time(10)
+    generate_wait_time(10, True)
 
 
 def display_owned_real_estates():
@@ -219,7 +219,7 @@ def display_owned_real_estates():
 
     else:
         print("You currently do not own any Real Estate")
-    generate_wait_time(10)
+    generate_wait_time(10, True)
 
 
 def update_land_values():
@@ -276,7 +276,7 @@ def bank_loan_application():
         print("The COLL Bank has denied your application to receive a bank loan. This may be because ...")
         print(f"The applied amount is larger than the amount in your ACCOUNT to HANDLE and RETURN to us.")
         print("We thank you for your patience!")
-    generate_wait_time(10)
+    generate_wait_time(10, True)
 
 
 def display_loans():
@@ -291,20 +291,24 @@ def display_loans():
         unpack_display_loans(loaned_amounts)
     else:
         print("You do not currently have any Loan")
-    generate_wait_time(10)
+    generate_wait_time(10, True)
 
 
-def generate_wait_time(maximum_wait_time):
+def generate_wait_time(maximum_wait_time, press_to_continue=False):
     """
     This function is designed to add a wait time for the user to process the information displayed before moving on.
+    :param press_to_continue: False if we want to generate a wait time otherwise True if we just want a press_to_continue.
     :param maximum_wait_time: Contains the length of time the dev wants to wait before moving onto the next page.
     :return: This function does not return any value or data.
     """
-    random_time = random.randrange(round(maximum_wait_time / 2), maximum_wait_time + 1)
-    for i in range(random_time):
-        print(".", end=' ')
-        time.sleep(1)
-    print()
+    if not press_to_continue:
+        random_time = random.randrange(round(maximum_wait_time / 2), maximum_wait_time + 1)
+        for i in range(random_time):
+            print(".", end=' ')
+            time.sleep(1)
+        print()
+    else:
+        input('Press ENTER to continue...')
 
 
 def update_loans():
@@ -534,9 +538,7 @@ def main():
         if inbox_notices['Overdue Loans']:
             print("*" * 50)
             print("INBOX NOTICE!!!! Loan DUE")
-            for loans in inbox_notices['Overdue Loans']:
-                for keys, values in loans.items():
-                    print(f"{keys}: {values}")
+            unpack_display_loans(inbox_notices['Overdue Loans'])
             print("*" * 50)
 
         # Handle what happens to each path
@@ -564,7 +566,7 @@ def main():
         current_day += 1
 
         print("Its already the next day?")
-        generate_wait_time(10)
+        generate_wait_time(10, True)
 
     # The following will handle all the END/FINAL results to the game.
     if game_over:
