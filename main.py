@@ -510,6 +510,8 @@ def main():
             game_over = True
         elif current_day >= 100 and bank_balance >= 1000000000000:
             goal_reached = True
+        elif current_day <= 100 and bank_balance >= 1000000000000:
+            goal_reached = True
         if bank_balance < -5000000:
             game_over = True
 
